@@ -21,7 +21,7 @@
   .card.out { opacity: .3; }
   .card .name { font-weight: 800; color: var(--c); font-size: 15px; display: flex; justify-content: space-between; gap: 8px; }
   .card .tag { font-size: 11px; opacity: .75; font-weight: 600; color: #fff; }
-  .card .stars { font-size: 14px; letter-spacing: 2px; }
+  .card .stars { font-size: 14px; letter-spacing: 2px; white-space: nowrap; }
   .card .dash { height: 4px; background: rgba(255,255,255,.15); border-radius: 2px; overflow: hidden; }
   .card .dash i { display: block; height: 100%; background: var(--c); width: 100%; }
 
@@ -59,7 +59,19 @@
   #menuBtn { position: fixed; top: calc(12px + env(safe-area-inset-top)); left: calc(12px + env(safe-area-inset-left)); width: 40px; height: 40px;
     border-radius: 12px; border: 0; background: rgba(10,12,30,.55); color: #fff; font: inherit; font-size: 18px; font-weight: 900; display: none; }
   #menuBtn.show { display: block; }
-  #touch.run .stick, #touch.run .dashbtn, #touch.run .hint { display: none !important; }
+  #touch.run .stick, #touch.run .dashbtn, #touch.run .hint, #touch.run .jumpbtn { display: none !important; }
+  .jumpbtn { display: none; position: absolute; bottom: calc(26px + env(safe-area-inset-bottom)); width: 92px; height: 92px; border-radius: 50%;
+    border: 4px solid rgba(255,255,255,.6); background: #fff; color: #1b1f3a; font: inherit; font-weight: 900; font-size: 16px;
+    opacity: .85; touch-action: none; box-shadow: 0 6px 0 rgba(0,0,0,.3); }
+  .jumpbtn.held { transform: translateY(3px) scale(.95); }
+  #touch.race .jumpbtn[data-p="0"] { display: block; right: calc(26px + env(safe-area-inset-right)); }
+  #touch.race .dashbtn { width: 70px; height: 70px; font-size: 13px; bottom: calc(132px + env(safe-area-inset-bottom)); }
+  #touch.race .dashbtn[data-p="0"] { right: calc(36px + env(safe-area-inset-right)); }
+  #touch.race.two .jumpbtn[data-p="0"] { right: auto; left: calc(20px + env(safe-area-inset-left)); }
+  #touch.race.two .dashbtn[data-p="0"] { right: auto; left: calc(30px + env(safe-area-inset-left)); }
+  #touch.race.two .jumpbtn[data-p="1"] { display: block; right: calc(20px + env(safe-area-inset-right)); }
+  #touch.race.two .dashbtn[data-p="1"] { right: calc(30px + env(safe-area-inset-right)); }
+  body.is-touch #ff { z-index: 5; }
   #ff { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(24px + env(safe-area-inset-bottom)); display: none; gap: 8px; }
   #ff.show { display: flex; }
   body.is-touch #ff { bottom: calc(132px + env(safe-area-inset-bottom)); }
@@ -82,9 +94,9 @@
     font: inherit; font-weight: 700; cursor: pointer; }
   .seg button:hover { background: rgba(255,255,255,.16); }
   .seg button.on { background: #ffd23f; color: #1b1f3a; }
-  #start { width: 100%; margin-top: 10px; padding: 14px; border-radius: 14px; border: 0; font: inherit; font-size: 20px; font-weight: 900;
+  #start, .go { width: 100%; margin-top: 10px; padding: 14px; border-radius: 14px; border: 0; font: inherit; font-size: 20px; font-weight: 900;
     background: linear-gradient(90deg, #ff5d73, #ff8a5b); color: #fff; cursor: pointer; box-shadow: 0 6px 0 #b23a4e; }
-  #start:active { transform: translateY(3px); box-shadow: 0 3px 0 #b23a4e; }
+  #start:active, .go:active { transform: translateY(3px); box-shadow: 0 3px 0 #b23a4e; }
   .keys { font-size: 13px; opacity: .8; line-height: 1.7; margin-top: 16px; }
   kbd { background: rgba(255,255,255,.14); border-radius: 5px; padding: 1px 6px; font-family: inherit; font-size: 12px; font-weight: 700; }
   .panel { max-height: calc(100dvh - 24px); overflow-y: auto; touch-action: pan-y; }
@@ -94,10 +106,10 @@
 
   /* Home screen */
   .panel.hidden { display: none; }
-  .home { width: min(760px, 94vw); text-align: center; background: rgba(20,22,50,.82); }
+  .home { width: min(980px, 96vw); text-align: center; background: rgba(20,22,50,.82); }
   .home h1 { font-size: 64px; margin-bottom: 0; }
   .tagline { margin: 2px 0 18px; opacity: .7; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; font-size: 13px; }
-  .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .modes { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
   .mode { position: relative; display: flex; flex-direction: column; align-items: stretch; text-align: left; gap: 6px; padding: 0 0 16px;
     border: 0; border-radius: 20px; overflow: hidden; cursor: pointer; font: inherit; color: #fff;
     background: linear-gradient(160deg, var(--a), var(--b)); box-shadow: 0 8px 0 rgba(0,0,0,.28), 0 14px 30px rgba(0,0,0,.3);
@@ -126,7 +138,8 @@
     .mtitle { font-size: 22px; }
     .mdesc { font-size: 12px; }
     .mode { padding-bottom: 10px; }
-    .mode .art { aspect-ratio: 200 / 80; object-fit: cover; }
+    .mode .art { aspect-ratio: 200 / 70; object-fit: cover; }
+    .mdesc { display: none; }
     #rumbleSetup h2 { font-size: 26px; margin: 2px 0; }
   }
 
@@ -147,7 +160,7 @@
     .sub { margin-bottom: 6px; }
     .row { margin: 8px 0; }
     .seg button { padding: 7px 6px; }
-    #start { padding: 10px; font-size: 18px; }
+    #start, .go { padding: 10px; font-size: 18px; }
     .keys { margin-top: 8px; }
     #warn { top: calc(64px + env(safe-area-inset-top)); }
     .card { padding: 3px 8px; }
@@ -168,6 +181,8 @@
   <div class="hint" data-p="0">Drag anywhere to roll</div>
   <button class="dashbtn" data-p="0">DASH</button>
   <button class="dashbtn" data-p="1">DASH</button>
+  <button class="jumpbtn" data-p="0">JUMP</button>
+  <button class="jumpbtn" data-p="1">JUMP</button>
 </div>
 <button id="menuBtn" aria-label="Menu">✕</button>
 <div id="ff"><button id="ffBtn">⏩ Fast forward</button><button id="skipBtn">⏭ Skip</button></div>
@@ -215,12 +230,33 @@
         <span class="mdesc">Roll forever. Dodge, jump, grab stars. It keeps getting faster.</span>
         <span class="mtag" id="runBestMenu">Single player</span>
       </button>
+      <button class="mode" id="pickRace" style="--a:#9b5de5;--b:#f15bb5">
+        <svg class="art" viewBox="0 0 200 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="skyC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d8fe6"/><stop offset="1" stop-color="#d9f1ff"/></linearGradient>
+          <pattern id="chk" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff"/><rect width="4" height="4" fill="#111"/><rect x="4" y="4" width="4" height="4" fill="#111"/></pattern></defs>
+          <rect width="200" height="110" fill="url(#skyC)"/>
+          <ellipse cx="22" cy="66" rx="28" ry="9" fill="#fff" opacity=".9"/><ellipse cx="182" cy="58" rx="28" ry="9" fill="#fff" opacity=".9"/>
+          <path d="M80 16 L120 16 L196 110 L4 110 Z" fill="#74c94f"/>
+          <path d="M88 16 L42 110 M96 16 L81 110 M104 16 L119 110 M112 16 L158 110" stroke="#4f9a38" stroke-width="1.6"/>
+          <path d="M80 16 L120 16 L122 22 L78 22 Z" fill="url(#chk)"/>
+          <rect x="76" y="2" width="2.5" height="20" fill="#fff"/><rect x="121.5" y="2" width="2.5" height="20" fill="#fff"/><rect x="76" y="2" width="48" height="6" fill="#ff5d73"/>
+          <rect x="96" y="46" width="11" height="8" fill="#c98a4b" stroke="#7d4f24" stroke-width="1.4"/>
+          <g><circle cx="56" cy="90" r="13" fill="#ff5d73"/><circle cx="52" cy="86" r="3.2" fill="#fff"/><circle cx="60" cy="86" r="3.2" fill="#fff"/></g>
+          <g><circle cx="88" cy="78" r="11" fill="#4cc9f0"/><circle cx="85" cy="75" r="2.8" fill="#fff"/><circle cx="92" cy="75" r="2.8" fill="#fff"/></g>
+          <g><circle cx="132" cy="84" r="12" fill="#3ddc97"/><circle cx="128" cy="80" r="3" fill="#fff"/><circle cx="136" cy="80" r="3" fill="#fff"/></g>
+          <g><circle cx="116" cy="66" r="9" fill="#ffd23f"/><circle cx="113" cy="63" r="2.4" fill="#fff"/><circle cx="119" cy="63" r="2.4" fill="#fff"/></g>
+          <path d="M70 84 l8 -2 M74 92 l9 0 M103 78 l7 -4" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span class="mtitle">Sky Race</span>
+        <span class="mdesc">Race your mates to the finish. Dodge obstacles, shove rivals off the edge.</span>
+        <span class="mtag">1-2 players + CPUs</span>
+      </button>
     </div>
   </div>
 
   <!-- Rumble setup -->
   <div class="panel hidden" id="rumbleSetup">
-    <button class="back" id="backHome">‹ Back</button>
+    <button class="back" data-back>‹ Back</button>
     <h2>Rumble</h2>
     <div class="row"><label>Players</label>
       <div class="seg" data-key="humans">
@@ -244,6 +280,35 @@
       <b>P1:</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move, <kbd>Space</kbd> dash (arrows also work in 1 player)<br>
       <b>P2:</b> arrow keys move, <kbd>Enter</kbd> or <kbd>Right Shift</kbd> dash. Gamepads work too.<br>
       The island starts crumbling after 25 seconds. Knocked out? <kbd>F</kbd> fast forwards, <kbd>X</kbd> skips.
+    </div>
+  </div>
+
+  <!-- Sky Race setup -->
+  <div class="panel hidden" id="raceSetup">
+    <button class="back" data-back>‹ Back</button>
+    <h2 style="color:#d58cff">Sky Race</h2>
+    <div class="row"><label>Players</label>
+      <div class="seg" data-key="humans">
+        <button data-v="0">Watch CPUs</button><button data-v="1" class="on">1 player</button><button data-v="2">2 players</button>
+      </div></div>
+    <div class="row"><label>CPU difficulty</label>
+      <div class="seg" data-key="diff">
+        <button data-v="easy">Easy</button><button data-v="normal" class="on">Normal</button><button data-v="hard">Hard</button>
+      </div></div>
+    <div class="row"><label>Race length</label>
+      <div class="seg" data-key="raceLen">
+        <button data-v="600">Short</button><button data-v="1000" class="on">Normal</button><button data-v="1600">Long</button>
+      </div></div>
+    <button id="raceStart" class="go" style="background:linear-gradient(90deg,#9b5de5,#f15bb5);box-shadow:0 6px 0 #6a2fa8">Race!</button>
+    <div class="keys touch-only">
+      <b>1 player:</b> drag to steer, <b>JUMP</b> over crates and gaps, <b>DASH</b> to shove (steer while dashing) or burst forward.<br>
+      <b>2 players:</b> left half is P1, right half is P2.<br>
+      Falling off costs you time. Stars give a speed boost.
+    </div>
+    <div class="keys key-only">
+      <b>P1:</b> <kbd>A</kbd><kbd>D</kbd> steer, <kbd>W</kbd> or <kbd>Space</kbd> jump, <kbd>Left Shift</kbd> or <kbd>E</kbd> dash (arrows + <kbd>↑</kbd> jump, <kbd>↓</kbd> dash also work in 1 player)<br>
+      <b>P2:</b> <kbd>←</kbd><kbd>→</kbd> steer, <kbd>↑</kbd> jump, <kbd>Enter</kbd> or <kbd>Right Shift</kbd> dash. Gamepads work too.<br>
+      Dash while steering to shove a rival sideways. Falling off costs you time. Stars give a speed boost.
     </div>
   </div>
 </div>
@@ -584,6 +649,310 @@ function runStep(S, inp, dt) {
     genAhead(S);
   }
 }
+// ---- Sky Race: 4 balls race down a wide path, bumping each other ----
+const RACE = {
+  lanes: 5, laneW: 2.4, slot: 4, R: 0.9, jumpV: 11.5, gravity: 32,
+  steerSpeed: 8, steerK: 6, dashLat: 10, dashFwd: 8, dashCd: 1.8, dashT: 0.3, dashMass: 2.6,
+  restitution: 0.55, startSpeed: 14, topSpeed: 22, rampTime: 50, starBoost: 5, boostTime: 1.2,
+  respawn: 1.4, stun: 0.7, ghost: 1.0, ahead: 150, wake: 40, rollerSpeed: 5, leash: 22,
+  blockH: 1.0, wallH: 3.2, blockDepth: 1.4, endAfter: 12,
+};
+const R_HALF = RACE.lanes * RACE.laneW / 2;
+const rLaneX = l => (l - (RACE.lanes - 1) / 2) * RACE.laneW;
+const rLaneOf = x => { const v = x / RACE.laneW; return Math.max(0, Math.min(RACE.lanes - 1, Math.sign(v) * Math.round(Math.abs(v)) + (RACE.lanes - 1) / 2)); };
+const raceBase = t => RACE.startSpeed + (RACE.topSpeed - RACE.startSpeed) * Math.min(1, t / RACE.rampTime);
+
+const RACE_AI = {
+  easy:   { think: 0.28, noise: 1.6, look: 0.9, dash: 0.15, jumpErr: 0.25 },
+  normal: { think: 0.14, noise: 0.8, look: 1.15, dash: 0.35, jumpErr: 0.08 },
+  hard:   { think: 0.06, noise: 0.3, look: 1.35, dash: 0.6,  jumpErr: 0.0 },
+};
+
+function newRace(players, length = 1000, rng = Math.random) {
+  const xs = [-3.5, -1.15, 1.15, 3.5];
+  const racers = players.map((p, i) => ({
+    id: i, cpu: !!p.cpu, diff: p.diff || 'normal', x: xs[i], vx: 0, d: 0, vdOff: 0, fwd: 0, y: 0, vy: 0,
+    grounded: true, jumpBuf: 0, prevJump: false, prevDash: false, dashCd: 0.5, dashT: 0, boostT: 0, stunT: 0,
+    respawnT: 0, falling: false, ghostT: 0, finished: false, finishT: 0, place: 0, stars: 0, falls: 0, crashes: 0,
+    ai: { t: rng() * 0.2, sx: 0, tx: xs[i] },
+  }));
+  const S = { t: 0, length, racers, holes: {}, obs: [], nextRow: 50, rng, events: [], over: false, finishedCount: 0,
+    firstFinishT: null, lastClean: 0, base: RACE.startSpeed };
+  raceGen(S);
+  return S;
+}
+const raceLead = S => Math.max(...S.racers.map(p => p.d));
+const raceTail = S => Math.min(...S.racers.map(p => p.d));
+function rIsHole(S, lane, d) { const h = S.holes[Math.floor(d / RACE.slot)]; return !!(h && h[lane]); }
+function rAddHole(S, lanes, k0, n) {
+  for (let k = k0; k < k0 + n; k++) { const h = S.holes[k] || (S.holes[k] = new Array(RACE.lanes).fill(false)); for (const l of lanes) h[l] = true; }
+}
+
+function raceRow(S, D) {
+  const rng = S.rng, C = RACE, diff = Math.min(1, D / S.length), k0 = Math.ceil(D / C.slot), Dk = k0 * C.slot;
+  const order = [0, 1, 2, 3, 4];
+  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  const weights = [['blocks', 3], ['gap', 0.9 + diff], ['holes', 1 + diff], ['roller', diff > 0.1 ? 0.9 + diff : 0], ['combo', diff > 0.3 ? 1.5 * diff : 0]];
+  let total = 0; for (const [, w] of weights) total += w;
+  let r = rng() * total, type = 'blocks';
+  for (const [t, w] of weights) { if ((r -= w) < 0) { type = t; break; } }
+  const box = (type, lane, d0) => S.obs.push({ type, lane, d0, d1: d0 + C.blockDepth, h: type === 'block' ? C.blockH : C.wallH });
+  const stars = (lane, d0, n, gap = 2.2, arc = 0) => {
+    for (let i = 0; i < n; i++) { const f = n > 1 ? i / (n - 1) : 0.5; S.obs.push({ type: 'star', lane, d: d0 + i * gap, y: 1.1 + arc * 4 * f * (1 - f), got: false }); }
+  };
+  let end = Dk + C.blockDepth;
+  // Rule: at least 2 lanes are always free of anything you can't jump.
+  if (type === 'blocks') {
+    const n = 1 + Math.floor(rng() * (2 + diff * 1.5)); // 1..3
+    for (let i = 0; i < n; i++) box(rng() > 0.35 + 0.3 * diff ? 'block' : 'wall', order[i], Dk);
+    stars(order[n], Dk - 4, 3);
+  } else if (type === 'gap') {
+    const n = raceBase(S.t + 10) > 19 ? 2 : 1;
+    rAddHole(S, order, k0, n);
+    end = Dk + n * C.slot;
+    stars(order[0], Dk - 3, 4, (n * C.slot + 6) / 3, 1.9);
+  } else if (type === 'holes') {
+    const n = 1 + Math.floor(rng() * (2 + diff)), len = 3 + Math.floor(rng() * 2); // 1..3 lanes
+    rAddHole(S, order.slice(0, n), k0, len);
+    end = Dk + len * C.slot;
+    stars(order[n], Dk + 2, len, C.slot);
+  } else if (type === 'roller') {
+    const n = 1 + Math.floor(rng() * (1 + diff * 2));    // 1..3
+    for (let i = 0; i < n; i++) S.obs.push({ type: 'roller', lane: order[i], d: Dk + 10, x: rLaneX(order[i]), y: 0, vy: 0,
+      active: false, falling: false, skin: 1 + Math.floor(rng() * 3) });
+    end = Dk + 10;
+    stars(order[4], Dk - 6, 3);
+  } else {
+    box('wall', order[0], Dk); box('wall', order[1], Dk);
+    rAddHole(S, [order[2]], k0, 2);
+    box('block', order[3], Dk + 5);
+    end = Dk + 2 * C.slot;
+    stars(order[4], Dk - 4, 3);
+  }
+  return end;
+}
+function raceGen(S) {
+  const limit = Math.min(S.length - 20, raceLead(S) + RACE.ahead);
+  while (S.nextRow < limit) {
+    const end = raceRow(S, S.nextRow), diff = Math.min(1, S.nextRow / S.length);
+    S.nextRow = end + raceBase(S.t + 8) * (0.8 + (1 - diff) * 0.9) + 4;
+  }
+}
+
+function rGroundAt(S, p) {
+  if (Math.abs(p.x) > R_HALF) return null;
+  let g = rIsHole(S, rLaneOf(p.x), p.d) ? null : 0;
+  for (const o of S.obs) {
+    if (o.type !== 'block' || p.d + RACE.R * 0.6 < o.d0 || p.d - RACE.R * 0.6 > o.d1) continue;
+    if (Math.abs(p.x - rLaneX(o.lane)) > 1.5) continue;
+    if (p.y >= o.h - 0.35) g = Math.max(g ?? -Infinity, o.h);
+  }
+  return g;
+}
+
+function rSafeX(S, d) {
+  // Pick the lane nearest the middle with no holes or obstacles around d.
+  const lanes = [2, 1, 3, 0, 4];
+  for (const l of lanes) {
+    let ok = true;
+    for (let dd = d - 3; dd <= d + 12 && ok; dd += 2) if (rIsHole(S, l, dd)) ok = false;
+    for (const o of S.obs) if (ok && o.lane === l && o.type !== 'star') {
+      const a = o.d0 ?? o.d - 12, b = o.d1 ?? o.d;
+      if (b > d - 3 && a < d + 12) ok = false;
+    }
+    if (ok) return rLaneX(l);
+  }
+  return 0;
+}
+
+function rRespawn(S, p, d) {
+  Object.assign(p, { d, x: rSafeX(S, d), y: 0, vy: 0, vx: 0, vdOff: 0, grounded: true, falling: false, stunT: 0, ghostT: RACE.ghost, respawnT: 0 });
+  S.events.push({ type: 'respawn', id: p.id });
+}
+
+function raceThink(S, p, dt) {
+  const D = RACE_AI[p.diff] || RACE_AI.normal, ai = p.ai, rng = S.rng;
+  ai.t -= dt;
+  let jump = false, dash = false;
+  if (ai.t <= 0) {
+    ai.t = D.think * (0.7 + rng() * 0.6);
+    const sp = p.fwd || S.base, L = sp * D.look + 6;
+    let best = 0, bestCost = Infinity;
+    for (let l = 0; l < RACE.lanes; l++) {
+      let hz = Infinity;
+      for (let dd = p.d + 1; dd < p.d + L; dd += 2) if (rIsHole(S, l, dd) && !rIsHole(S, (l + 1) % RACE.lanes, dd) + !rIsHole(S, (l + 4) % RACE.lanes, dd) > 0) { hz = dd; break; }
+      // full-width gaps are jumpable, not a lane hazard
+      if (hz < Infinity) { let all = true; for (let k = 0; k < RACE.lanes; k++) if (!rIsHole(S, k, hz)) all = false; if (all) hz = Infinity; }
+      for (const o of S.obs) {
+        if (o.lane !== l) continue;
+        if (o.type === 'wall') { if (o.d1 > p.d && o.d0 < p.d + L) hz = Math.min(hz, o.d0); }
+        else if (o.type === 'roller' && o.y > -1) { const meet = o.d - (o.d - p.d) * RACE.rollerSpeed / (sp + RACE.rollerSpeed); if (o.d > p.d - 1 && meet < p.d + L) hz = Math.min(hz, meet); }
+      }
+      const lx = rLaneX(l);
+      let cost = Math.abs(lx - p.x) * 0.5 + (l === 0 || l === RACE.lanes - 1 ? 1.2 : 0) + rng() * D.noise;
+      if (hz < Infinity) cost += (L - (hz - p.d)) * 3;
+      for (const o of S.obs) if (o.type === 'star' && !o.got && o.lane === l && o.d > p.d && o.d < p.d + 14) cost -= 0.6;
+      if (cost < bestCost) { bestCost = cost; best = l; }
+    }
+    ai.tx = rLaneX(best);
+    // Shove a rival who is beside us and near an edge.
+    for (const q of S.racers) {
+      if (q === p || q.respawnT > 0 || q.finished || q.ghostT > 0) continue;
+      const dx = q.x - p.x;
+      if (Math.abs(q.d - p.d) < 1.6 && Math.abs(dx) < 2.8 && Math.abs(q.x) > 2.5 && Math.sign(dx) === Math.sign(q.x) && rng() < D.dash) {
+        ai.tx = q.x; dash = true; break;
+      }
+    }
+    // Forward burst when our lane is clear.
+    let clear = true;
+    for (const o of S.obs) if (o.type !== 'star' && Math.abs(rLaneX(o.lane) - p.x) < 1.6 && (o.d0 ?? o.d) > p.d && (o.d0 ?? o.d) < p.d + 16) clear = false;
+    for (let dd = p.d; dd < p.d + 16 && clear; dd += 2) if (rIsHole(S, rLaneOf(p.x), dd)) clear = false;
+    if (!dash && clear && p.dashCd === 0 && Math.abs(ai.tx - p.x) < 0.5 && rng() < D.dash * 0.5) { dash = true; ai.fwdDash = true; }
+  }
+  // Jump for crates and gaps in our path.
+  const sp = p.fwd || S.base, trig = sp * 0.11 + 1.4;
+  if (p.grounded && rng() > D.jumpErr * dt * 10) {
+    const ahead = p.d + trig;
+    const holeAhead = rIsHole(S, rLaneOf(p.x), ahead) || rIsHole(S, rLaneOf(p.x), ahead - 1);
+    let crate = false;
+    for (const o of S.obs) if (o.type === 'block' && Math.abs(rLaneX(o.lane) - p.x) < 1.6 && o.d0 > p.d && o.d0 < ahead) crate = true;
+    if (holeAhead || crate) jump = true;
+  }
+  let sx = Math.max(-1, Math.min(1, (ai.tx - p.x) * 1.2 - p.vx * 0.12));
+  if (ai.fwdDash) { sx = 0; ai.fwdDash = false; }
+  return { x: sx, jump, dash };
+}
+
+function raceStep(S, inputs, dt) {
+  const C = RACE, R = C.R;
+  S.t += dt;
+  S.base = raceBase(S.t);
+  const humans = S.racers.filter(p => !p.cpu && !p.finished);
+  const humanLead = humans.length ? Math.max(...humans.map(p => p.d)) : 0;
+
+  for (const p of S.racers) {
+    if (p.finished) { p.d += S.base * 0.6 * dt; p.fwd = S.base * 0.6; continue; }
+    if (p.respawnT > 0) {
+      p.respawnT -= dt;
+      if (p.falling) { p.vy -= C.gravity * dt; p.y += p.vy * dt; p.d += p.fwd * 0.4 * dt; p.x += p.vx * dt; }
+      if (p.respawnT <= 0) rRespawn(S, p, p.leashTo ?? p.d);
+      continue;
+    }
+    p.leashTo = undefined;
+    const inp = p.cpu ? raceThink(S, p, dt) : (inputs[p.id] || { x: 0, jump: false, dash: false });
+    const jumpEdge = inp.jump && !p.prevJump, dashEdge = inp.dash && !p.prevDash;
+    p.prevJump = !!inp.jump; p.prevDash = !!inp.dash;
+    if (jumpEdge) p.jumpBuf = 0.15;
+    p.jumpBuf = Math.max(0, p.jumpBuf - dt);
+    p.dashCd = Math.max(0, p.dashCd - dt); p.dashT = Math.max(0, p.dashT - dt);
+    p.boostT = Math.max(0, p.boostT - dt); p.ghostT = Math.max(0, p.ghostT - dt);
+    const stunned = p.stunT > 0;
+    if (stunned) p.stunT -= dt;
+
+    const steer = Math.max(-1, Math.min(1, inp.x || 0)); // you can steer while stunned, to get out of the lane
+    p.vx += (steer * C.steerSpeed - p.vx) * Math.min(1, C.steerK * dt);
+    if (dashEdge && p.dashCd === 0 && !stunned) {
+      if (Math.abs(steer) > 0.3) p.vx += Math.sign(steer) * C.dashLat; else p.vdOff += C.dashFwd;
+      p.dashCd = C.dashCd; p.dashT = C.dashT;
+      S.events.push({ type: 'dash', id: p.id });
+    }
+    p.fwd = stunned ? 0 : Math.max(0, S.base + p.vdOff + (p.boostT > 0 ? C.starBoost : 0));
+    p.vdOff *= Math.exp(-2.5 * dt);
+    p.d += p.fwd * dt; p.x += p.vx * dt;
+
+    if (p.grounded && p.jumpBuf > 0) { p.vy = C.jumpV; p.grounded = false; p.jumpBuf = 0; S.events.push({ type: 'jump', id: p.id }); }
+    const g = rGroundAt(S, p);
+    if (p.grounded) { if (g === null || g < p.y - 0.01) { p.grounded = false; p.vy = 0; } else p.y = g; }
+    if (!p.grounded) {
+      p.vy -= C.gravity * dt; p.y += p.vy * dt;
+      if (g !== null && p.vy <= 0 && p.y <= g && p.y > g - 0.6) { p.y = g; p.vy = 0; p.grounded = true; }
+    }
+    if (p.y < -0.6) { p.falling = true; p.respawnT = C.respawn; p.falls++; S.events.push({ type: 'fall', id: p.id }); continue; }
+
+    // Obstacles
+    for (const o of S.obs) {
+      if (o.type === 'block' || o.type === 'wall') {
+        if (p.d + R * 0.75 < o.d0 || p.d - R * 0.75 > o.d1) continue;
+        if (Math.abs(p.x - rLaneX(o.lane)) > 0.95 + R * 0.65) continue;
+        if (p.y < o.h - 0.35 && p.stunT <= 0) {
+          p.d = Math.min(p.d, o.d0 - R * 0.75 - 0.05); p.stunT = C.stun; p.vdOff = -S.base; p.vy = 5; p.grounded = false; p.crashes++;
+          S.events.push({ type: 'crash', id: p.id });
+        }
+      } else if (o.type === 'roller') {
+        if (o.y > -1 && p.stunT <= 0 && Math.hypot(o.d - p.d, o.x - p.x) < 1.6 && p.y - o.y < 1.4) {
+          p.stunT = C.stun; p.vdOff = -S.base; p.vy = 5; p.grounded = false; p.vx += (p.x >= o.x ? 1 : -1) * 6; p.crashes++;
+          p.d = Math.min(p.d, o.d - 1.7);
+          S.events.push({ type: 'crash', id: p.id });
+        }
+      } else if (o.type === 'star' && !o.got) {
+        if (Math.abs(o.d - p.d) < 1.2 && Math.abs(rLaneX(o.lane) - p.x) < 1.3 && Math.abs(o.y - (p.y + R)) < 1.3) {
+          o.got = true; p.stars++; p.boostT = C.boostTime;
+          S.events.push({ type: 'star', id: p.id, x: rLaneX(o.lane), d: o.d, y: o.y });
+        }
+      }
+    }
+
+    // 2-player leash: a human far behind the other human gets pulled up to the pack.
+    if (!p.cpu && humans.length === 2 && humanLead - p.d > C.leash) {
+      p.respawnT = 0.5; p.falling = false; p.leashTo = humanLead - 10; S.events.push({ type: 'leash', id: p.id });
+    }
+
+    if (p.d >= S.length) {
+      p.finished = true; p.finishT = S.t; p.place = ++S.finishedCount;
+      if (S.firstFinishT === null) S.firstFinishT = S.t;
+      S.events.push({ type: 'finish', id: p.id, place: p.place });
+    }
+  }
+
+  // Rollers
+  const lead = raceLead(S);
+  for (const o of S.obs) if (o.type === 'roller') {
+    if (!o.active && o.d - lead < C.wake) o.active = true;
+    if (!o.active) continue;
+    o.d -= C.rollerSpeed * dt;
+    if (!o.falling && rIsHole(S, o.lane, o.d)) o.falling = true;
+    if (o.falling) { o.vy -= C.gravity * dt; o.y += o.vy * dt; }
+  }
+
+  // Racer vs racer bumps (in the x / distance plane).
+  const act = S.racers.filter(p => !p.finished && p.respawnT <= 0 && p.ghostT <= 0);
+  for (let i = 0; i < act.length; i++) for (let j = i + 1; j < act.length; j++) {
+    const a = act[i], b = act[j];
+    if (Math.abs(a.y - b.y) > R * 1.5) continue;
+    let dx = b.x - a.x, dd = b.d - a.d, dist = Math.hypot(dx, dd);
+    if (dist >= 2 * R) continue;
+    if (dist < 1e-6) { dx = 1; dd = 0; dist = 1e-6; }
+    const nx = dx / dist, nd = dd / dist;
+    const ma = a.dashT > 0 ? C.dashMass : 1, mb = b.dashT > 0 ? C.dashMass : 1, tot = ma + mb, ov = 2 * R - dist;
+    a.x -= nx * ov * mb / tot; a.d -= nd * ov * mb / tot;
+    b.x += nx * ov * ma / tot; b.d += nd * ov * ma / tot;
+    const vn = (a.vx - b.vx) * nx + (a.fwd - b.fwd) * nd;
+    if (vn > 0) {
+      const J = (1 + C.restitution) * vn / (1 / ma + 1 / mb);
+      a.vx -= nx * J / ma; a.vdOff -= nd * J / ma;
+      b.vx += nx * J / mb; b.vdOff += nd * J / mb;
+      if (vn > 1.5) S.events.push({ type: 'bump', a: a.id, b: b.id, s: vn, x: (a.x + b.x) / 2, d: (a.d + b.d) / 2, y: (a.y + b.y) / 2 });
+    }
+  }
+
+  if (S.t - S.lastClean > 0.25) {
+    S.lastClean = S.t;
+    const tail = raceTail(S);
+    S.obs = S.obs.filter(o => (o.d1 ?? o.d) > tail - 30 && !o.got && !(o.type === 'roller' && o.y < -30));
+    for (const k in S.holes) if (+k * C.slot < tail - 40) delete S.holes[k];
+    raceGen(S);
+  }
+
+  if (!S.over) {
+    const allDone = S.racers.every(p => p.finished);
+    if (allDone || (S.firstFinishT !== null && S.t - S.firstFinishT > C.endAfter)) S.over = true;
+  }
+}
+
+// Final order: finishers by place, then everyone else by distance.
+function raceStandings(S) {
+  return S.racers.slice().sort((a, b) => (a.finished && b.finished) ? a.place - b.place : a.finished ? -1 : b.finished ? 1 : b.d - a.d);
+}
 // ==SIM-END==
 
 // ---------------------------------------------------------------- rendering
@@ -880,6 +1249,7 @@ addEventListener('keydown', e => {
     if (e.code === 'ArrowUp' || e.code === 'KeyW' || e.code === 'Space') run.queue.push('jump');
   }
   if (game.phase === 'runOver' && run.overT > 0.7 && (e.code === 'Space' || e.code === 'Enter')) startRun();
+  if (game.phase === 'raceOver' && race.overT > 1 && (e.code === 'Space' || e.code === 'Enter')) startRace();
   if (ffShown && e.code === 'KeyF') setSpeed(game.speed > 1 ? 1 : 4);
   if (ffShown && e.code === 'KeyX') skipRound();
   if (game.phase === 'matchEnd' && (e.code === 'Space' || e.code === 'Enter') && game.timer <= 0) showMenu();
@@ -915,14 +1285,15 @@ function readInput(i) {
 // 1 player: whole screen is P1. 2 players: left half P1, right half P2.
 // A second finger tapped in your half also dashes.
 const STICK_R = 55;
-const touch = [0, 1].map(p => ({ id: null, dashId: null, ox: 0, oy: 0, x: 0, z: 0, dash: false,
-  stick: document.querySelector(`.stick[data-p="${p}"]`), btn: document.querySelector(`.dashbtn[data-p="${p}"]`) }));
+const touch = [0, 1].map(p => ({ id: null, dashId: null, ox: 0, oy: 0, x: 0, z: 0, dash: false, jump: false,
+  stick: document.querySelector(`.stick[data-p="${p}"]`), btn: document.querySelector(`.dashbtn[data-p="${p}"]`),
+  jbtn: document.querySelector(`.jumpbtn[data-p="${p}"]`) }));
 const touchEl = document.getElementById('touch');
 const ownerOf = cx => (game.humans === 2 && cx >= innerWidth / 2 ? 1 : 0);
 
 touchEl.addEventListener('pointerdown', e => {
   if (game.phase === 'run') { e.preventDefault(); run.swipe = { id: e.pointerId, x: e.clientX, y: e.clientY, used: false }; return; }
-  if (e.target.closest('.dashbtn') || game.humans === 0) return;
+  if (e.target.closest('.dashbtn, .jumpbtn') || game.humans === 0) return;
   e.preventDefault();
   const t = touch[ownerOf(e.clientX)];
   if (t.id !== null) { t.dashId = e.pointerId; t.dash = true; return; }
@@ -968,14 +1339,16 @@ touch.forEach(t => {
   const off = () => { if (t.dashId === null) t.dash = false; t.btn.classList.remove('held'); };
   t.btn.addEventListener('pointerdown', on);
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => t.btn.addEventListener(ev, off));
+  t.jbtn.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); t.jump = true; t.jbtn.classList.add('held'); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => t.jbtn.addEventListener(ev, () => { t.jump = false; t.jbtn.classList.remove('held'); }));
 });
 addEventListener('contextmenu', e => e.preventDefault());
-function resetTouch() { touch.forEach(t => { t.id = t.dashId = null; t.x = t.z = 0; t.dash = false; t.stick.style.display = 'none'; t.btn.classList.remove('held'); }); }
+function resetTouch() { touch.forEach(t => { t.id = t.dashId = null; t.x = t.z = 0; t.dash = false; t.jump = false; t.jbtn.classList.remove('held'); t.stick.style.display = 'none'; t.btn.classList.remove('held'); }); }
 const buzz = ms => { if (IS_TOUCH && navigator.vibrate) try { navigator.vibrate(ms); } catch {} };
 
 // ---------------------------------------------------------------- game flow
 const $ = s => document.querySelector(s);
-const game = { phase: 'menu', mode: 'rumble', humans: 1, diff: 'normal', target: 3, wins: [0, 0, 0, 0], S: null, timer: 0, shake: 0, lastBeep: 0, speed: 1 };
+const game = { phase: 'menu', mode: 'rumble', raceLen: 1000, humans: 1, diff: 'normal', target: 3, wins: [0, 0, 0, 0], S: null, timer: 0, shake: 0, lastBeep: 0, speed: 1 };
 
 // Fast forward: once every human is knocked out (or in Watch mode), speed up or skip to the result.
 const ffEl = document.getElementById('ff'), ffBtn = document.getElementById('ffBtn');
@@ -991,6 +1364,7 @@ function setSpeed(x) {
   ffBtn.textContent = (x > 1 ? '⏩ 4x speed' : '⏩ Fast forward') + (IS_TOUCH ? '' : ' (F)');
 }
 function skipRound() {
+  if (game.phase === 'race') { const R2 = race.S; for (let i = 0; i < 120000 && !R2.over; i++) raceStep(R2, [], DT); R2.events.length = 0; return; }
   const S = game.S; if (!S || S.over || game.phase !== 'play') return;
   for (let i = 0; i < 60000 && !S.over; i++) step(S, [], DT);
   S.events.length = 0;
@@ -1001,13 +1375,14 @@ setSpeed(1);
 
 document.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
   const v = b.dataset.v; game[seg.dataset.key] = isNaN(+v) ? v : +v;
+  // Same setting appears on both setup pages; keep them in sync.
+  document.querySelectorAll(`.seg[data-key="${seg.dataset.key}"] button`).forEach(x => x.classList.toggle('on', x.dataset.v === v));
 }));
 function updateMenuMode() {
   document.getElementById('runBestMenu').textContent = run.best ? `★ Best: ${run.best}` : 'Single player';
 }
-function showHome() { $('#home').classList.remove('hidden'); $('#rumbleSetup').classList.add('hidden'); updateMenuMode(); }
+function showHome() { $('#home').classList.remove('hidden'); $('#rumbleSetup').classList.add('hidden'); $('#raceSetup').classList.add('hidden'); updateMenuMode(); }
 function goFullscreen() {
   // Fullscreen where the browser allows it (Android, iPad). iPhone Safari ignores this; add to Home Screen instead.
   if (IS_TOUCH && !document.fullscreenElement && document.documentElement.requestFullscreen) {
@@ -1016,12 +1391,15 @@ function goFullscreen() {
 }
 $('#pickRumble').addEventListener('click', () => { initAudio(); game.mode = 'rumble'; $('#home').classList.add('hidden'); $('#rumbleSetup').classList.remove('hidden'); });
 $('#pickRun').addEventListener('click', () => { initAudio(); goFullscreen(); game.mode = 'run'; startRun(); });
-$('#backHome').addEventListener('click', showHome);
+document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', showHome));
+$('#pickRace').addEventListener('click', () => { initAudio(); game.mode = 'race'; $('#home').classList.add('hidden'); $('#raceSetup').classList.remove('hidden'); });
+$('#raceStart').addEventListener('click', () => { initAudio(); goFullscreen(); startRace(); });
 $('#start').addEventListener('click', () => { initAudio(); goFullscreen(); game.mode = 'rumble'; startMatch(); });
 $('#menuBtn').addEventListener('click', e => { e.stopPropagation(); showMenu(); });
 addEventListener('pointerdown', e => {
   if (game.phase === 'matchEnd' && game.timer <= 0) showMenu();
   else if (game.phase === 'runOver' && run.overT > 0.7 && !e.target.closest('#menuBtn')) startRun();
+  else if (game.phase === 'raceOver' && race.overT > 1 && !e.target.closest('#menuBtn, #ff')) startRace();
 });
 
 function setBanner(big, small = '', color = '#fff') {
@@ -1046,14 +1424,14 @@ let hudRefs = [];
 function showTouch(on) {
   touchEl.classList.toggle('hidden', !(on && IS_TOUCH && (game.humans > 0 || game.mode === 'run')));
   touchEl.classList.toggle('two', game.humans === 2);
-  touch.forEach((t, p) => { t.btn.style.setProperty('--c', PLAYERS[p].color); t.stick.style.setProperty('--c', PLAYERS[p].color); });
+  touch.forEach((t, p) => { t.jbtn.style.setProperty('--c', PLAYERS[p].color); t.btn.style.setProperty('--c', PLAYERS[p].color); t.stick.style.setProperty('--c', PLAYERS[p].color); });
   $('#menuBtn').classList.toggle('show', on);
   resetTouch();
 }
 
 function showMenu() {
-  if (game.phase === 'run' || game.phase === 'runOver') { game.S = null; }
-  setSceneMode('rumble'); touchEl.classList.remove('run');
+  if (['run', 'runOver', 'raceCountdown', 'race', 'raceOver'].includes(game.phase)) { game.S = null; }
+  setSceneMode('rumble'); touchEl.classList.remove('run', 'race');
   setSpeed(1); ffShown = false; ffEl.classList.remove('show');
   showHome();
   game.phase = 'menu'; $('#menu').classList.remove('hidden'); setBanner(''); $('#hud').innerHTML = ''; hudRefs = [];
@@ -1062,7 +1440,7 @@ function showMenu() {
 }
 
 function startMatch() {
-  setSceneMode('rumble'); touchEl.classList.remove('run');
+  setSceneMode('rumble'); touchEl.classList.remove('run', 'race');
   game.wins = [0, 0, 0, 0];
   $('#menu').classList.add('hidden');
   buildHud();
@@ -1144,7 +1522,7 @@ const tileSide = new THREE.MeshStandardMaterial({ map: tileSideTex, roughness: 0
 const tileMats = [tileSide, tileSide, new THREE.MeshStandardMaterial({ map: tileTopTex, roughness: 0.9 }),
   new THREE.MeshStandardMaterial({ color: 0x6b4428 }), tileSide, tileSide];
 const SLOTS_VIS = Math.ceil((RUN.ahead + 30) / RUN.slot) + 2;
-const tiles = new THREE.InstancedMesh(new THREE.BoxGeometry(RUN.laneW - 0.14, 0.8, RUN.slot - 0.12), tileMats, SLOTS_VIS * 3);
+const tiles = new THREE.InstancedMesh(new THREE.BoxGeometry(RUN.laneW - 0.14, 0.8, RUN.slot - 0.12), tileMats, SLOTS_VIS * 5);
 tiles.receiveShadow = true; tiles.frustumCulled = false; tiles.visible = false; scene.add(tiles);
 const decor = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), cloudMat, SLOTS_VIS * 2);
 decor.frustumCulled = false; decor.visible = false; scene.add(decor);
@@ -1176,10 +1554,10 @@ function pool(n, make) {
   return { free: items.slice(), all: items };
 }
 const pools = {
-  block: pool(24, () => { const m = new THREE.Mesh(blockGeo, crateMat); m.castShadow = true; return m; }),
-  wall: pool(24, () => { const m = new THREE.Mesh(wallGeo, towerMat); m.castShadow = true; return m; }),
-  star: pool(60, () => new THREE.Mesh(starGeo, starMat)),
-  roller: pool(8, i => makeOrb(1 + (i % 3))),
+  block: pool(40, () => { const m = new THREE.Mesh(blockGeo, crateMat); m.castShadow = true; return m; }),
+  wall: pool(40, () => { const m = new THREE.Mesh(wallGeo, towerMat); m.castShadow = true; return m; }),
+  star: pool(90, () => new THREE.Mesh(starGeo, starMat)),
+  roller: pool(12, i => makeOrb(1 + (i % 3))),
 };
 const live = new Map();
 function releaseAll() {
@@ -1191,15 +1569,16 @@ const run = { S: null, queue: [], overT: 0, best: 0, swipe: null, gpX: 0, gpA: f
 try { run.best = +(localStorage.getItem('bballs-best') || 0); } catch {}
 
 function setSceneMode(mode) {
-  const isRun = mode === 'run';
-  tiles.visible = decor.visible = isRun;
-  if (!isRun) {
+  const onTrack = mode === 'run' || mode === 'race';
+  tiles.visible = decor.visible = onTrack;
+  finishLine.visible = mode === 'race';
+  if (!onTrack) {
     releaseAll(); scenery.position.set(0, 0, 0);
     sun.position.set(9, 22, 7); sun.target.position.set(0, 0, 0);
     camera.fov = 46; camera.updateProjectionMatrix();
   }
-  vis.forEach((v, i) => { if (isRun) v.root.visible = i === 0; v.marker.visible = false; });
-  if (isRun) platform.visible = false;
+  vis.forEach((v, i) => { if (mode === 'run') v.root.visible = i === 0; v.marker.visible = false; v.mat.emissiveIntensity = 0; });
+  if (onTrack) platform.visible = false;
 }
 
 function startRun() {
@@ -1214,7 +1593,7 @@ function startRun() {
   setBanner('GO!', IS_TOUCH ? 'Swipe to change lanes, tap to jump' : 'Arrows / A D to change lanes, Space to jump', '#ffd23f');
   $('#menu').classList.add('hidden');
   showTouch(true);
-  touchEl.classList.add('run');
+  touchEl.classList.remove('race'); touchEl.classList.add('run');
   touchEl.querySelector('.hint').style.display = 'none';
 }
 
@@ -1225,6 +1604,46 @@ function runOver() {
   setBanner(S.death === 'fall' ? 'Whoops!' : 'Bonk!',
     `${score} points (${Math.floor(S.dist)} m, ★ ${S.stars})${isBest ? ' · NEW BEST!' : ''} · ${IS_TOUCH ? 'Tap' : 'Space'} to go again`,
     isBest ? '#ffd23f' : '#fff');
+}
+
+// Shared by Sky Run and Sky Race: path tiles (with holes), passing clouds, and pooled obstacles.
+const m4 = new THREE.Matrix4();
+function drawTrack(holes, focusD, nLanes, lx) {
+  const k0 = Math.floor((focusD - 24) / RUN.slot);
+  let n = 0, nd = 0;
+  for (let k = k0; k < k0 + SLOTS_VIS; k++) {
+    const h = holes[k], z = -(k * RUN.slot + RUN.slot / 2);
+    for (let l = 0; l < nLanes; l++) if (!(h && h[l])) { m4.makeTranslation(lx(l), -0.4, z); tiles.setMatrixAt(n++, m4); }
+    const r1 = hash(k), r2 = hash(k + 0.5);
+    if (r1 < 0.55) {
+      const side = r2 < 0.5 ? -1 : 1, sc = 1 + hash(k + 0.3) * 2.2, edge = (nLanes * RUN.laneW) / 2;
+      m4.makeScale(sc * 1.4, sc * 0.8, sc).setPosition(side * (edge + 3.5 + hash(k + 0.7) * 9), -3 - hash(k + 0.9) * 7, z);
+      decor.setMatrixAt(nd++, m4);
+    }
+  }
+  tiles.count = n; tiles.instanceMatrix.needsUpdate = true;
+  decor.count = nd; decor.instanceMatrix.needsUpdate = true;
+}
+function syncObstacles(list, lx, now) {
+  const seen = new Set();
+  for (const o of list) {
+    if (o.got) continue;
+    let m = live.get(o);
+    if (!m) { m = pools[o.type].free.pop(); if (!m) continue; live.set(o, m); if (m.root) m.lastD = o.d; }
+    seen.add(o);
+    if (o.type === 'roller') {
+      m.root.visible = o.y > -30;
+      m.root.position.set(o.x, o.y + R, -o.d);
+      const dd = (m.lastD ?? o.d) - o.d; m.lastD = o.d;
+      if (dd > 0) { tmpAxis.set(1, 0, 0); tmpQ.setFromAxisAngle(tmpAxis, dd / R); m.ball.quaternion.premultiply(tmpQ); }
+      m.face.rotation.y = 0;
+    } else if (o.type === 'star') {
+      m.visible = true; m.position.set(lx(o.lane), o.y, -o.d); m.rotation.y = now / 300 + o.d;
+    } else {
+      m.visible = true; m.position.set(lx(o.lane), 0, -(o.d0 + o.d1) / 2);
+    }
+  }
+  for (const [o, m] of live) if (!seen.has(o)) { (m.root || m).visible = false; pools[o.type].free.push(m); live.delete(o); }
 }
 
 function runFrame(dt, now) {
@@ -1256,42 +1675,8 @@ function runFrame(dt, now) {
   if (game.phase === 'run' && S.dead) runOver();
   if (game.phase === 'runOver') run.overT += dt;
 
-  // Path tiles and passing clouds.
-  const k0 = Math.floor((S.dist - 24) / RUN.slot), m4 = new THREE.Matrix4();
-  let n = 0, nd = 0;
-  for (let k = k0; k < k0 + SLOTS_VIS; k++) {
-    const h = S.holes[k], z = -(k * RUN.slot + RUN.slot / 2);
-    for (let l = 0; l < 3; l++) if (!(h && h[l])) { m4.makeTranslation(laneX(l), -0.4, z); tiles.setMatrixAt(n++, m4); }
-    const r1 = hash(k), r2 = hash(k + 0.5);
-    if (r1 < 0.55) {
-      const side = r2 < 0.5 ? -1 : 1, s = 1 + hash(k + 0.3) * 2.2;
-      m4.makeScale(s * 1.4, s * 0.8, s).setPosition(side * (7 + hash(k + 0.7) * 9), -3 - hash(k + 0.9) * 7, z);
-      decor.setMatrixAt(nd++, m4);
-    }
-  }
-  tiles.count = n; tiles.instanceMatrix.needsUpdate = true;
-  decor.count = nd; decor.instanceMatrix.needsUpdate = true;
-
-  // Obstacles from pools.
-  const seen = new Set();
-  for (const o of S.obs) {
-    if (o.got) continue;
-    let m = live.get(o);
-    if (!m) { m = pools[o.type].free.pop(); if (!m) continue; live.set(o, m); if (m.root) { m.lastD = o.d; } }
-    seen.add(o);
-    if (o.type === 'roller') {
-      m.root.visible = o.y > -30;
-      m.root.position.set(o.x, o.y + R, -o.d);
-      const dd = (m.lastD ?? o.d) - o.d; m.lastD = o.d;
-      if (dd > 0) { tmpAxis.set(1, 0, 0); tmpQ.setFromAxisAngle(tmpAxis, dd / R); m.ball.quaternion.premultiply(tmpQ); }
-      m.face.rotation.y = 0;
-    } else if (o.type === 'star') {
-      m.visible = true; m.position.set(laneX(o.lane), o.y, -o.d); m.rotation.y = now / 300 + o.d;
-    } else {
-      m.visible = true; m.position.set(laneX(o.lane), 0, -(o.d0 + o.d1) / 2);
-    }
-  }
-  for (const [o, m] of live) if (!seen.has(o)) { (m.root || m).visible = false; pools[o.type].free.push(m); live.delete(o); }
+  drawTrack(S.holes, S.dist, 3, laneX);
+  syncObstacles(S.obs, laneX, now);
 
   // The player's ball.
   const v = vis[0];
@@ -1323,6 +1708,174 @@ function runFrame(dt, now) {
 }
 
 
+// ---------------------------------------------------------------- Sky Race rendering + flow
+const finishLine = new THREE.Group(); finishLine.visible = false; scene.add(finishLine);
+{
+  const W = RACE.lanes * RACE.laneW;
+  const checker = canvasTex(256, 32, (g, w, h) => {
+    for (let x = 0; x < w; x += 16) for (let y = 0; y < h; y += 16) { g.fillStyle = ((x + y) / 16) % 2 ? '#111' : '#fff'; g.fillRect(x, y, 16, 16); }
+  });
+  const strip = new THREE.Mesh(new THREE.PlaneGeometry(W, 2), new THREE.MeshStandardMaterial({ map: checker }));
+  strip.rotation.x = -Math.PI / 2; strip.position.y = 0.02; finishLine.add(strip);
+  const postMat = new THREE.MeshStandardMaterial({ color: 0xffffff });
+  for (const sx of [-1, 1]) {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 5.4, 10), postMat);
+    post.position.set(sx * (W / 2 + 0.4), 2.7, 0); post.castShadow = true; finishLine.add(post);
+  }
+  const bannerTex = canvasTex(512, 64, (g, w, h) => {
+    g.fillStyle = '#ff5d73'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#fff'; g.font = '900 44px ui-rounded, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('FINISH', w / 2, h / 2 + 2);
+  });
+  const banner = new THREE.Mesh(new THREE.BoxGeometry(W + 1.2, 1.1, 0.2), new THREE.MeshStandardMaterial({ map: bannerTex }));
+  banner.position.y = 5.2; finishLine.add(banner);
+}
+
+const race = { S: null, hud: [], overT: 0, len: 1000 };
+const ORD = ['1st', '2nd', '3rd', '4th'];
+
+function startRace() {
+  releaseAll();
+  game.mode = 'race'; game.S = null;
+  const players = PLAYERS.map((_, i) => ({ cpu: i >= game.humans, diff: game.diff }));
+  race.S = newRace(players, game.raceLen || 1000);
+  race.overT = 0;
+  setSceneMode('race');
+  finishLine.position.set(0, 0, -race.S.length);
+  race.S.racers.forEach((p, i) => { const v = vis[i]; v.lastX = p.x; v.lastZ = -p.d; v.yaw = Math.PI; v.marker.visible = !p.cpu; v.root.visible = true; });
+  $('#hud').innerHTML = PLAYERS.map((p, i) => `<div class="card" id="rcard${i}" style="--c:${p.color}"><div class="name">${p.name}<span class="tag">${i < game.humans ? 'P' + (i + 1) : 'CPU'}</span></div><div class="stars"></div><div class="dash"><i></i></div></div>`).join('');
+  race.hud = PLAYERS.map((_, i) => { const c = document.getElementById('rcard' + i); return { card: c, txt: c.querySelector('.stars'), bar: c.querySelector('.dash i'), t: null, w: null, out: null }; });
+  $('#menu').classList.add('hidden');
+  showTouch(true);
+  touchEl.classList.remove('run'); touchEl.classList.add('race');
+  touchEl.querySelector('.hint').style.display = '';
+  touchEl.querySelector('.hint').textContent = 'Drag to steer';
+  setSpeed(1); ffShown = false; ffEl.classList.remove('show');
+  game.phase = 'raceCountdown'; game.timer = 3.2; game.lastBeep = 4;
+  setBanner('');
+}
+
+function readRaceInput(i) {
+  let x = 0, jump = false, dash = false;
+  const k = c => keys.has(c);
+  if (i === 0) {
+    if (k('KeyA')) x--; if (k('KeyD')) x++;
+    if (k('KeyW') || k('Space')) jump = true;
+    if (k('ShiftLeft') || k('KeyE')) dash = true;
+  }
+  if (i === 1 || (i === 0 && game.humans === 1)) {
+    if (k('ArrowLeft')) x--; if (k('ArrowRight')) x++;
+    if (k('ArrowUp')) jump = true;
+    if (k('Enter') || k('ShiftRight') || k('ArrowDown')) dash = true;
+  }
+  const t = touch[i];
+  if (t) { x += t.x; if (t.jump) jump = true; if (t.dash) dash = true; }
+  const gp = navigator.getGamepads ? navigator.getGamepads()[i] : null;
+  if (gp) {
+    const ax = gp.axes[0] || 0; if (Math.abs(ax) > 0.2) x += ax;
+    if (gp.buttons[0]?.pressed) jump = true;
+    if (gp.buttons[1]?.pressed || gp.buttons[2]?.pressed || gp.buttons[7]?.pressed) dash = true;
+  }
+  return { x, jump, dash };
+}
+
+function raceOverBanner() {
+  const st = raceStandings(race.S), w = st[0];
+  game.phase = 'raceOver'; race.overT = 0;
+  sfx.win();
+  setSpeed(1); ffShown = false; ffEl.classList.remove('show');
+  setBanner(`${PLAYERS[w.id].name} wins!`, st.map((p, i) => `${i + 1}. ${PLAYERS[p.id].name}`).join('   ') + ` · ${IS_TOUCH ? 'Tap' : 'Space'} to race again`, PLAYERS[w.id].color);
+}
+
+function raceFrame(dt, now) {
+  const S = race.S;
+  if (game.phase === 'raceCountdown') {
+    game.timer -= dt;
+    const n = Math.ceil(game.timer - 0.2);
+    if (n !== game.lastBeep) {
+      game.lastBeep = n;
+      if (n > 0) { setBanner(String(n)); sfx.beep(false); }
+      else { setBanner('GO!', '', '#ffd23f'); sfx.beep(true); game.phase = 'race'; }
+    }
+  } else {
+    if (game.phase === 'race' && S.t > 0.8 && $('#banner .big').textContent === 'GO!') setBanner('');
+    acc = Math.min(0.25, acc + dt * (game.phase === 'race' ? game.speed : 1));
+    const inputs = PLAYERS.map((_, i) => i < game.humans ? readRaceInput(i) : null);
+    while (acc >= DT) { raceStep(S, inputs, DT); acc -= DT; }
+    const hum = id => id < game.humans;
+    let bumps = 0;
+    for (const e of S.events) {
+      const p = S.racers[e.id];
+      if (e.type === 'bump') {
+        burst(e.x, e.y + R, -e.d, '#ffffff', Math.min(12, 3 + e.s | 0), 3 + e.s * 0.4);
+        if (bumps++ < 2) sfx.bump(e.s);
+        if (hum(e.a) || hum(e.b)) { game.shake = Math.min(0.5, game.shake + e.s * 0.03); buzz(20); }
+      } else if (e.type === 'dash') { if (hum(e.id)) sfx.dash(); burst(p.x, 0.3, -p.d, PLAYERS[e.id].color, 5, 2.5); }
+      else if (e.type === 'jump') { if (hum(e.id)) tone({ freq: 320, to: 620, dur: 0.12, type: 'triangle', vol: 0.05 }); }
+      else if (e.type === 'star') { if (hum(e.id)) tone({ freq: 1320, to: 1760, dur: 0.09, type: 'sine', vol: 0.06 }); burst(e.x, e.y, -e.d, '#ffd23f', 5, 2.5); }
+      else if (e.type === 'crash') { sfx.bump(9); burst(p.x, p.y + R, -p.d, '#ffffff', 10, 4); if (hum(e.id)) { game.shake = 0.5; buzz([30, 30, 60]); } }
+      else if (e.type === 'fall') { sfx.fall(); if (hum(e.id)) buzz([40, 40, 90]); }
+      else if (e.type === 'finish') { tone({ freq: 660 + (4 - e.place) * 110, dur: 0.25, type: 'triangle', vol: 0.1 }); }
+    }
+    S.events.length = 0;
+    if (game.phase === 'race') {
+      const humansDone = game.humans > 0 && S.racers.slice(0, game.humans).every(p => p.finished);
+      const show = !S.over && (humansDone || game.humans === 0);
+      if (show !== ffShown) { ffShown = show; ffEl.classList.toggle('show', show); }
+      if (S.over) raceOverBanner();
+    } else if (game.phase === 'raceOver') race.overT += dt;
+  }
+
+  // Focus: the humans (or the leader when watching).
+  const humans = S.racers.filter(p => !p.cpu);
+  const focus = humans.length ? humans : [S.racers.reduce((a, b) => (b.d > a.d ? b : a))];
+  const fd = Math.max(...focus.map(p => p.d)), fx = focus.reduce((a, p) => a + p.x, 0) / focus.length;
+
+  drawTrack(S.holes, fd, RACE.lanes, rLaneX);
+  syncObstacles(S.obs, rLaneX, now);
+
+  S.racers.forEach((p, i) => {
+    const v = vis[i];
+    v.root.visible = p.y > -30 && !(p.ghostT > 0 && Math.floor(now / 90) % 2);
+    const dx = p.x - v.lastX, dz = -p.d - v.lastZ, d = Math.hypot(dx, dz);
+    v.lastX = p.x; v.lastZ = -p.d;
+    if (d > 1e-5 && d < 3) { tmpAxis.set(dz, 0, -dx).normalize(); tmpQ.setFromAxisAngle(tmpAxis, d / R); v.ball.quaternion.premultiply(tmpQ); }
+    v.root.position.set(p.x, p.y + R, -p.d);
+    v.yaw = lerpAngle(v.yaw, Math.PI - p.vx * 0.06, 1 - Math.exp(-10 * dt));
+    v.face.rotation.y = v.yaw;
+    v.mat.emissiveIntensity = p.dashT > 0 ? 0.7 : p.boostT > 0 ? 0.35 : 0;
+    v.marker.position.y = R + 0.9 + Math.sin(now / 200) * 0.12;
+    if (!p.falling) v.poofed = false;
+    else if (!v.poofed && p.y < -19) { v.poofed = true; burst(p.x, -19, -p.d, '#ffffff', 12, 4); }
+  });
+
+  // HUD: place, metres to go, dash meter.
+  const st = raceStandings(S);
+  st.forEach((p, rank) => {
+    const h = race.hud[p.id]; if (!h) return;
+    const txt = p.finished ? `${ORD[p.place - 1]} 🏁` : `${ORD[rank]} · ${Math.max(0, Math.ceil(S.length - p.d))}m`;
+    if (txt !== h.t) { h.t = txt; h.txt.textContent = txt; }
+    const out = p.respawnT > 0;
+    if (out !== h.out) { h.out = out; h.card.classList.toggle('out', out); }
+    const w = Math.round((1 - p.dashCd / RACE.dashCd) * 20) * 5;
+    if (w !== h.w) { h.w = w; h.bar.style.width = w + '%'; if (p.id < 2) touch[p.id].btn.classList.toggle('cool', w < 100); }
+  });
+
+  // Camera: behind and above the humans; pulled back on portrait screens to fit 5 lanes.
+  const aspect = innerWidth / innerHeight, f = aspect < 1 ? Math.max(1, 1.1 / aspect) : aspect < 1.4 ? 1.25 : 1;
+  const k = 1 - Math.exp(-5 * dt);
+  camera.position.x += (fx * 0.45 - camera.position.x) * k;
+  camera.position.y += (6.5 * f - camera.position.y) * k;
+  camera.position.z = -fd + 10.5 * f;
+  game.shake *= Math.exp(-8 * dt);
+  camera.position.x += (Math.random() - 0.5) * game.shake;
+  camera.lookAt(fx * 0.3, 0.6, -fd - 11);
+  const fov = 52 + (S.base - RACE.startSpeed) * 0.5;
+  if (Math.abs(camera.fov - fov) > 0.05) { camera.fov = fov; camera.updateProjectionMatrix(); }
+  sun.position.set(fx + 9, 22, -fd + 7); sun.target.position.set(fx, 0, -fd - 4);
+  scenery.position.z = -fd;
+}
+
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
@@ -1330,6 +1883,8 @@ function frame(now) {
 
   if (game.phase === 'run' || game.phase === 'runOver') {
     runFrame(dt, now);
+  } else if (game.phase === 'raceCountdown' || game.phase === 'race' || game.phase === 'raceOver') {
+    raceFrame(dt, now);
   } else {
   if (game.phase === 'countdown') {
     game.timer -= dt;
