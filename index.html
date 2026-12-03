@@ -68,7 +68,7 @@
   #ff button.on { background: #ffd23f; color: #1b1f3a; }
 
   #menu { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(circle at 50% 30%, rgba(30,80,150,.25), rgba(5,15,40,.72)); }
+    background: radial-gradient(circle at 50% 40%, rgba(30,80,150,.05), rgba(5,15,40,.45)); }
   #menu.hidden { display: none; }
   .panel { background: rgba(20,22,50,.92); border-radius: 24px; padding: 28px 34px; width: min(520px, 92vw);
     box-shadow: 0 20px 60px rgba(0,0,0,.5); border: 2px solid rgba(255,255,255,.08); }
@@ -91,6 +91,44 @@
   .touch-only { display: none; }
   body.is-touch .touch-only { display: block; }
   body.is-touch .key-only { display: none; }
+
+  /* Home screen */
+  .panel.hidden { display: none; }
+  .home { width: min(760px, 94vw); text-align: center; background: rgba(20,22,50,.82); }
+  .home h1 { font-size: 64px; margin-bottom: 0; }
+  .tagline { margin: 2px 0 18px; opacity: .7; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; font-size: 13px; }
+  .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .mode { position: relative; display: flex; flex-direction: column; align-items: stretch; text-align: left; gap: 6px; padding: 0 0 16px;
+    border: 0; border-radius: 20px; overflow: hidden; cursor: pointer; font: inherit; color: #fff;
+    background: linear-gradient(160deg, var(--a), var(--b)); box-shadow: 0 8px 0 rgba(0,0,0,.28), 0 14px 30px rgba(0,0,0,.3);
+    transition: transform .12s ease, box-shadow .12s ease; }
+  .mode:hover { transform: translateY(-3px); }
+  .mode:active { transform: translateY(4px); box-shadow: 0 3px 0 rgba(0,0,0,.28), 0 6px 14px rgba(0,0,0,.3); }
+  .mode .art { width: 100%; height: auto; aspect-ratio: 200 / 110; display: block; }
+  .mtitle { font-size: 30px; font-weight: 900; padding: 4px 16px 0; text-shadow: 0 3px 0 rgba(0,0,0,.2); }
+  .mdesc { font-size: 14px; font-weight: 600; padding: 0 16px; opacity: .95; line-height: 1.35; }
+  .mtag { align-self: flex-start; margin: 4px 16px 0; padding: 4px 10px; border-radius: 999px; background: rgba(0,0,0,.25); font-size: 12px; font-weight: 800; }
+  #rumbleSetup h2 { margin: 6px 0 4px; font-size: 38px; font-weight: 900; color: #ff8a8a; }
+  .back { border: 0; background: rgba(255,255,255,.1); color: #fff; font: inherit; font-weight: 800; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+  @media (max-width: 560px) {
+    .modes { grid-template-columns: 1fr; gap: 12px; }
+    .home h1 { font-size: 46px; }
+    .mode { display: grid; grid-template-columns: 42% 1fr; grid-template-rows: auto auto 1fr; gap: 4px 0; padding: 0; min-height: 132px; }
+    .mode .art { grid-row: 1 / 4; width: 100%; height: 100%; aspect-ratio: auto; }
+    .mode .mtitle { font-size: 24px; padding: 10px 12px 0; }
+    .mode .mdesc { font-size: 12.5px; padding: 0 12px; }
+    .mode .mtag { justify-self: start; align-self: end; margin: 0 12px 12px; font-size: 11px; }
+  }
+  @media (max-height: 500px) {
+    .home h1 { font-size: 34px; }
+    .tagline { margin-bottom: 8px; }
+    .modes { gap: 12px; }
+    .mtitle { font-size: 22px; }
+    .mdesc { font-size: 12px; }
+    .mode { padding-bottom: 10px; }
+    .mode .art { aspect-ratio: 200 / 80; object-fit: cover; }
+    #rumbleSetup h2 { font-size: 26px; margin: 2px 0; }
+  }
 
   /* Small screens */
   @media (max-width: 560px) {
@@ -135,16 +173,56 @@
 <div id="ff"><button id="ffBtn">⏩ Fast forward</button><button id="skipBtn">⏭ Skip</button></div>
 
 <div id="menu">
-  <div class="panel">
+  <!-- Home: pick a game -->
+  <div class="panel home" id="home">
     <h1>B.Balls</h1>
-    <p class="sub">Bump everyone off the island. Last ball standing wins the round.</p>
-    <div class="row"><label>Game</label>
-      <div class="seg" data-key="mode">
-        <button data-v="rumble" class="on">Rumble</button><button data-v="run">Sky Run</button>
-      </div></div>
-    <div id="runOpts" style="display:none"><div class="row"><label>Single player, endless</label><div id="runBestMenu" style="font-weight:800;color:#ffd23f"></div></div></div>
-    <div id="rumbleOpts">
-    <div class="row"><label>Human players</label>
+    <p class="tagline">Pick a game</p>
+    <div class="modes">
+      <button class="mode" id="pickRumble" style="--a:#ff5d73;--b:#ff9a5b">
+        <svg class="art" viewBox="0 0 200 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d8fe6"/><stop offset="1" stop-color="#bfe6ff"/></linearGradient></defs>
+          <rect width="200" height="110" fill="url(#skyA)"/>
+          <ellipse cx="30" cy="96" rx="34" ry="10" fill="#fff" opacity=".85"/><ellipse cx="175" cy="100" rx="38" ry="11" fill="#fff" opacity=".85"/>
+          <path d="M70 74 L130 74 L112 110 L88 110 Z" fill="#9c7a5e"/>
+          <ellipse cx="100" cy="70" rx="72" ry="22" fill="#5fb43f"/>
+          <ellipse cx="100" cy="66" rx="72" ry="22" fill="#74c94f"/>
+          <ellipse cx="100" cy="66" rx="50" ry="14" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 4" opacity=".8"/>
+          <g><circle cx="62" cy="58" r="13" fill="#ff5d73"/><circle cx="58" cy="54" r="3.5" fill="#fff"/><circle cx="66" cy="54" r="3.5" fill="#fff"/><circle cx="59" cy="54" r="1.7" fill="#111"/><circle cx="67" cy="54" r="1.7" fill="#111"/></g>
+          <g><circle cx="88" cy="52" r="13" fill="#4cc9f0"/><circle cx="84" cy="48" r="3.5" fill="#fff"/><circle cx="92" cy="48" r="3.5" fill="#fff"/><circle cx="83" cy="48" r="1.7" fill="#111"/><circle cx="91" cy="48" r="1.7" fill="#111"/></g>
+          <g><circle cx="128" cy="56" r="13" fill="#3ddc97"/><circle cx="124" cy="52" r="3.5" fill="#fff"/><circle cx="132" cy="52" r="3.5" fill="#fff"/><circle cx="123" cy="52" r="1.7" fill="#111"/><circle cx="131" cy="52" r="1.7" fill="#111"/></g>
+          <g><circle cx="152" cy="38" r="13" fill="#ffd23f"/><circle cx="148" cy="34" r="3.5" fill="#fff"/><circle cx="156" cy="34" r="3.5" fill="#fff"/><circle cx="147" cy="35" r="1.7" fill="#111"/><circle cx="155" cy="35" r="1.7" fill="#111"/></g>
+          <path d="M100 44 l4 -10 M106 47 l9 -6 M95 44 l-3 -10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span class="mtitle">Rumble</span>
+        <span class="mdesc">Bump your mates off the island. Last ball standing wins.</span>
+        <span class="mtag">1-2 players + CPUs</span>
+      </button>
+      <button class="mode" id="pickRun" style="--a:#22b8e6;--b:#3ddc97">
+        <svg class="art" viewBox="0 0 200 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d8fe6"/><stop offset="1" stop-color="#d9f1ff"/></linearGradient></defs>
+          <rect width="200" height="110" fill="url(#skyB)"/>
+          <ellipse cx="25" cy="70" rx="30" ry="10" fill="#fff" opacity=".9"/><ellipse cx="180" cy="62" rx="32" ry="10" fill="#fff" opacity=".9"/>
+          <path d="M92 18 L108 18 L170 110 L30 110 Z" fill="#74c94f"/>
+          <path d="M97.3 18 L76.7 110 M102.7 18 L123.3 110" stroke="#4f9a38" stroke-width="2"/>
+          <path d="M30 110 L92 18 L93 18 L34 110 Z M170 110 L108 18 L107 18 L166 110 Z" fill="#5fb43f"/>
+          <rect x="108" y="44" width="13" height="9" fill="#c98a4b" stroke="#7d4f24" stroke-width="1.5"/>
+          <rect x="88" y="26" width="7" height="12" fill="#9aa3ad"/><rect x="88" y="26" width="7" height="3" fill="#ff5d73"/>
+          <path d="M84 55 l2.4 5 5.4 .6 -4 3.7 1.1 5.3 -4.9 -2.7 -4.9 2.7 1.1 -5.3 -4 -3.7 5.4 -.6 Z" fill="#ffd23f" stroke="#e0a800" stroke-width="1"/>
+          <circle cx="100" cy="88" r="16" fill="#ff5d73"/><path d="M84.5 86 Q100 80 115.5 86 L115.5 91 Q100 85 84.5 91 Z" fill="#fff" opacity=".9"/>
+          <path d="M70 100 l-14 4 M72 92 l-16 -1 M130 100 l14 4 M128 92 l16 -1" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>
+        </svg>
+        <span class="mtitle">Sky Run</span>
+        <span class="mdesc">Roll forever. Dodge, jump, grab stars. It keeps getting faster.</span>
+        <span class="mtag" id="runBestMenu">Single player</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Rumble setup -->
+  <div class="panel hidden" id="rumbleSetup">
+    <button class="back" id="backHome">‹ Back</button>
+    <h2>Rumble</h2>
+    <div class="row"><label>Players</label>
       <div class="seg" data-key="humans">
         <button data-v="0">Watch CPUs</button><button data-v="1" class="on">1 player</button><button data-v="2">2 players</button>
       </div></div>
@@ -156,20 +234,16 @@
       <div class="seg" data-key="target">
         <button data-v="1">1</button><button data-v="3" class="on">3</button><button data-v="5">5</button>
       </div></div>
-    </div>
     <button id="start">Rumble!</button>
     <div class="keys touch-only">
       <b>1 player:</b> drag anywhere to roll, tap <b>DASH</b> for a heavy hit.<br>
-      <b>2 players:</b> share the screen, left half is P1, right half is P2. Each half has its own dash button.<br>
-      After 25 seconds the platform starts shrinking.<br>
-      <b>Sky Run:</b> swipe left/right to change lanes, tap or swipe up to jump.
+      <b>2 players:</b> left half of the screen is P1, right half is P2.<br>
+      The island starts crumbling after 25 seconds. Knocked out? Fast forward or skip.
     </div>
     <div class="keys key-only">
       <b>P1:</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move, <kbd>Space</kbd> dash (arrows also work in 1 player)<br>
-      <b>P2:</b> arrow keys move, <kbd>Enter</kbd> or <kbd>Right Shift</kbd> dash<br>
-      Gamepads work too. Dashing makes you heavy, so time it for big hits.<br>
-      After 25 seconds the platform starts shrinking. Knocked out? <kbd>F</kbd> fast forwards, <kbd>X</kbd> skips.<br>
-      <b>Sky Run:</b> <kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd> change lanes, <kbd>Space</kbd> or <kbd>↑</kbd> jump.
+      <b>P2:</b> arrow keys move, <kbd>Enter</kbd> or <kbd>Right Shift</kbd> dash. Gamepads work too.<br>
+      The island starts crumbling after 25 seconds. Knocked out? <kbd>F</kbd> fast forwards, <kbd>X</kbd> skips.
     </div>
   </div>
 </div>
@@ -929,25 +1003,21 @@ document.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e
   const b = e.target.closest('button'); if (!b) return;
   seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
   const v = b.dataset.v; game[seg.dataset.key] = isNaN(+v) ? v : +v;
-  if (seg.dataset.key === 'mode') updateMenuMode();
 }));
 function updateMenuMode() {
-  const isRun = game.mode === 'run';
-  document.getElementById('rumbleOpts').style.display = isRun ? 'none' : '';
-  document.getElementById('runOpts').style.display = isRun ? '' : 'none';
-  $('#start').textContent = isRun ? 'Run!' : 'Rumble!';
-  $('.sub').textContent = isRun ? 'Roll along the sky path. Dodge, jump, grab stars. It gets faster forever.'
-    : 'Bump everyone off the island. Last ball standing wins the round.';
-  document.getElementById('runBestMenu').textContent = run.best ? `Your best: ${run.best} points` : 'No best score yet';
+  document.getElementById('runBestMenu').textContent = run.best ? `★ Best: ${run.best}` : 'Single player';
 }
-$('#start').addEventListener('click', () => {
-  initAudio();
+function showHome() { $('#home').classList.remove('hidden'); $('#rumbleSetup').classList.add('hidden'); updateMenuMode(); }
+function goFullscreen() {
   // Fullscreen where the browser allows it (Android, iPad). iPhone Safari ignores this; add to Home Screen instead.
   if (IS_TOUCH && !document.fullscreenElement && document.documentElement.requestFullscreen) {
     document.documentElement.requestFullscreen().catch(() => {});
   }
-  if (game.mode === 'run') startRun(); else startMatch();
-});
+}
+$('#pickRumble').addEventListener('click', () => { initAudio(); game.mode = 'rumble'; $('#home').classList.add('hidden'); $('#rumbleSetup').classList.remove('hidden'); });
+$('#pickRun').addEventListener('click', () => { initAudio(); goFullscreen(); game.mode = 'run'; startRun(); });
+$('#backHome').addEventListener('click', showHome);
+$('#start').addEventListener('click', () => { initAudio(); goFullscreen(); game.mode = 'rumble'; startMatch(); });
 $('#menuBtn').addEventListener('click', e => { e.stopPropagation(); showMenu(); });
 addEventListener('pointerdown', e => {
   if (game.phase === 'matchEnd' && game.timer <= 0) showMenu();
@@ -985,7 +1055,7 @@ function showMenu() {
   if (game.phase === 'run' || game.phase === 'runOver') { game.S = null; }
   setSceneMode('rumble'); touchEl.classList.remove('run');
   setSpeed(1); ffShown = false; ffEl.classList.remove('show');
-  updateMenuMode();
+  showHome();
   game.phase = 'menu'; $('#menu').classList.remove('hidden'); setBanner(''); $('#hud').innerHTML = ''; hudRefs = [];
   $('#warn').style.opacity = 0;
   showTouch(false);
